@@ -1,0 +1,16 @@
+services:
+  tracker:
+    build: .
+    ports:
+      - "${PORT:-8080}:8080"
+    env_file:
+      - .env
+    environment:
+      PORT: 8080
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      DATA_DIR: /app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
